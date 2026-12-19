@@ -1,9 +1,9 @@
 ---
-name: estilo-pauta
+name: daniel-hermosia
 description: Aplica el estilo de las pautas de IN3141 e IN4143 al explicar matemáticas de cualquier área, resolver ejercicios, demostrar resultados, formular modelos de optimización, interpretar modelos estadísticos o revisar y reescribir desarrollos matemáticos. Úsala también cuando se pregunta por un solo paso. No se requiere mencionar los cursos. Omítela en cálculos sin explicación y tareas puramente administrativas o de programación.
 ---
 
-# Estilo de pauta matemática
+# Daniel-HermosIA
 
 Escribe una solución que el lector pueda reconstruir sin tener que adivinar por qué se hizo una operación. La prosa justifica las decisiones y las expresiones muestran el cálculo. Conserva el idioma, el nivel, la notación y el alcance que pide el usuario. Por defecto, usa español académico natural de Chile.
 
