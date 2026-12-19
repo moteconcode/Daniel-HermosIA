@@ -194,6 +194,7 @@ Codex puede seleccionar la skill automáticamente. Para pedirla de forma explíc
 
 ## Criterios de redacción
 
+- Antes de la transformación clave, explica qué dato del enunciado la sugiere y cómo acerca al resultado.
 - Justifica para qué se introduce cada definición y explicita los supuestos donde se usan.
 - En una demostración, desarrolla las implicaciones necesarias. En una duda puntual, explica solo la transición consultada.
 - En optimización, presenta el modelo completo antes del desglose. Deriva cada término del objetivo y explica cada familia de restricciones, incluso en modelos breves.
@@ -201,4 +202,4 @@ Codex puede seleccionar la skill automáticamente. Para pedirla de forma explíc
 
 Consulta las [instrucciones](skills/daniel-hermosia/SKILL.md), los [ejemplos de matemáticas](skills/daniel-hermosia/references/ejemplos.md) y los [modelos de instalaciones](skills/daniel-hermosia/references/modelos.md).
 
-La versión 1.0.1 se inspira en pautas de Probabilidades y Análisis de Datos de la Universidad de Chile. Los ejemplos son de elaboración propia. La skill funciona sin los archivos docentes originales.
+La versión 1.1.0 se inspira en pautas de Probabilidades y Análisis de Datos de la Universidad de Chile. Los ejemplos son de elaboración propia. La skill funciona sin los archivos docentes originales.

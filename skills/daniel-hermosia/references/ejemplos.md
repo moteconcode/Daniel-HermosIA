@@ -63,3 +63,24 @@ Recíprocamente, si \(A^\top Ax=0\), al multiplicar por \(x^\top\) a la izquierd
 \]
 
 Como el único vector de norma cero es el vector nulo, \(Ax=0\). Por lo tanto, \(\ker(A^\top A)=\ker(A)\).
+
+## Cómo se reconoce una transformación
+
+Calcule la suma de los primeros n términos de la sucesión de término general \(1/[k(k+1)]\).
+
+El factor \(k+1\) del denominador vuelve a aparecer en el término siguiente. Si escribimos cada sumando como la diferencia de dos recíprocos consecutivos, los términos interiores se cancelarán. Como \((k+1)-k=1\), se tiene
+
+\[
+\frac{1}{k(k+1)}
+=\frac{(k+1)-k}{k(k+1)}
+=\frac1k-\frac1{k+1}.
+\]
+
+Luego,
+
+\[
+\sum_{k=1}^n\frac{1}{k(k+1)}
+=\left(1-\frac12\right)+\left(\frac12-\frac13\right)
++\cdots+\left(\frac1n-\frac1{n+1}\right)
+=\frac{n}{n+1}.
+\]

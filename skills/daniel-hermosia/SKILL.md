@@ -13,7 +13,15 @@ Entra directamente en la primera afirmación útil. Si el enunciado ya define la
 
 Al introducir una definición auxiliar, vincúlala con la necesidad que resuelve. «Definimos ___ porque ___». Por ejemplo, saber qué fábrica recibe cada pedido no permite saber cuánto espera. Por eso se introduce una variable de precedencia. Expresa la razón con naturalidad, sin repetir la definición.
 
-Elige la secuencia según la pregunta.
+## Cómo motivar la idea clave
+
+Incluso si solo se pide «demuestre» o «resuelva», explica cómo reconocer la estrategia. Antes del primer paso que sería difícil de descubrir, dedica una o dos frases a conectar lo que se quiere controlar con el dato que sí se conoce. Haz explícita la observación matemática que sugiere la elección. Intégrala en el desarrollo, sin un preámbulo ni una lista de pasos.
+
+- Si introduces una diferencia, normalización o cambio de variable, explica qué mide, por qué se elige esa referencia o escala y qué propiedad de las hipótesis se vuelve aprovechable. Muestra la identidad que hace visible la conexión si aclara más que la prosa.
+- En convergencia, parte del error o evento que debe hacerse pequeño. Antes de acotar esperanzas o citar un teorema, escribe el error en términos de los datos. Por ejemplo, si \(X\le b\) y \(b>0\), entonces \(|X/b-1|=(b-X)/b\). Esta diferencia mide cuánto falta para alcanzar la cota. Explica por qué importa que sea no negativa. Si el error relativo supera \(\varepsilon\), ese resultado aporta al menos \(\varepsilon b\) a la distancia, sin que otros resultados puedan compensarlo. Si la distancia media permanece acotada y \(b\) crece, esos eventos deben ser cada vez menos probables. Formaliza entonces con Markov. Adapta el argumento a las hipótesis reales.
+- Comprueba que el lector podría proponer el paso a partir de la frase anterior. «Definimos esta variable para aplicar el teorema» deja sin justificar cómo elegirla. Omite motivaciones redundantes en operaciones rutinarias y conserva el alcance de una pista.
+
+## Según la pregunta
 
 - **Cálculo o derivación.** Escribe la relación que permite obtener lo pedido. Explica por qué se aplica aquí, sustituye y simplifica. Muestra la expresión intermedia que hace visible el cambio importante. Si cambia la regla según el intervalo, identifica antes el punto de corte y cubre el dominio.
 - **Demostración.** Parte de las hipótesis o de una definición equivalente a la tesis. Justifica las implicaciones que necesitan un argumento. Distingue implicación de equivalencia. En un «si y solo si», cubre ambas direcciones. Termina al establecer la afirmación.
