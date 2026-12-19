@@ -1,38 +1,141 @@
-# Daniel-HermosIA
+# INSPIRADO EN EL MEJOR AUXILIAR DE LA UNIVERSIDAD DE CHILE
 
-Skill de Codex para explicar matemáticas en español con el estilo de una pauta universitaria. La prosa justifica cada decisión y las ecuaciones muestran el cálculo.
+## 1. Estocásticos
 
-## Entendí la demostración. ¿Cómo se me habría ocurrido a mí?
+Sean $X_n \le Y_n \le \log n$ y
 
-Esa es la pregunta que me queda a veces después de leer una solución matemática. Puedo seguir cada igualdad, pero si tapo la pauta y vuelvo al enunciado, me cuesta dar el primer paso.
+$$
+\mathbb E[X_n]=\frac1n\sum_{p\le n}\left\lfloor\frac np\right\rfloor\log p.
+$$
 
-Por eso creé **Daniel-HermosIA**, una skill para Codex inspirada en 17 pautas de Probabilidades y Análisis de Datos de la Universidad de Chile. Quería que, antes de usar una herramienta, la explicación mostrara qué pista del enunciado sugería usarla.
+Las sumas son sobre primos. Para $x$ suficientemente grande se sabe que
 
-La probé con un ejercicio de convergencia. Le pasé la misma imagen al mismo modelo en dos sesiones y le pedí «Resuelve la pregunta de la imagen».
+$$
+\log x-\sum_{p\le x}\frac{\log p}{p}\le C_1,
+\qquad
+\sum_{p\le x}\log p\le C_2 x.
+$$
 
-El ejercicio pedía demostrar que el cociente de dos variables aleatorias converge en distribución a 1. Las dos respuestas fueron correctas. La diferencia que más me gustó aparece en una sola desigualdad.
+Demuestre que $X_n/Y_n\Rightarrow 1$.
 
-**Codex por defecto**
+### Codex por defecto · Extracto
 
-> Por otro lado, utilizando que $\lfloor x\rfloor\ge x-1$, obtenemos…
+Por otro lado, utilizando que $\lfloor x\rfloor\ge x-1$, obtenemos
 
-**Codex con Daniel-HermosIA**
+$$
+\begin{aligned}
+\mathbb E[X_n]
+&=\frac1n\sum_{p\le n}
+\left\lfloor\frac np\right\rfloor\log p\\
+&\ge \frac1n\sum_{p\le n}
+\left(\frac np-1\right)\log p\\
+&=\sum_{p\le n}\frac{\log p}{p}
+-\frac1n\sum_{p\le n}\log p\\
+&\ge \log n-C_1-C_2,
+\end{aligned}
+$$
 
-> Por lo tanto, basta demostrar que $\log n-\mathbb E[X_n]$ permanece acotado.
->
-> Para ello, notemos que las cotas entregadas en el enunciado involucran sumas sobre los números primos sin parte entera. Como necesitamos acotar inferiormente $\mathbb E[X_n]$, utilizamos que
->
-> $\lfloor x\rfloor\ge x-1$.
+donde la última desigualdad se sigue de las hipótesis, para $n$ suficientemente grande.
 
-¿Por qué me importa esa frase? Porque también es cierto que $\lfloor x\rfloor\le x$. Es la forma más simple de eliminar la parte entera y, en este caso, da una cota en la dirección equivocada.
+### Codex con Daniel-HermosIA · Extracto
 
-La pista está en el signo menos. Para que $\log n-\mathbb E[X_n]$ no crezca demasiado, necesito asegurarme de que $\mathbb E[X_n]$ no sea demasiado pequeña. Ahora sé cuál de las dos desigualdades elegir.
+Por lo tanto, basta demostrar que $\log n-\mathbb E[X_n]$ permanece acotado.
 
-Cuando corresponde, la skill cierra con **«¿Qué deberíamos haber aprendido de este ejercicio?»**. En este caso, me quedo con una pregunta que puedo usar en la próxima prueba, incluso si no aparece ningún número primo.
+Para ello, notemos que las cotas entregadas en el enunciado involucran sumas sobre los números primos sin parte entera. Como necesitamos acotar inferiormente $\mathbb E[X_n]$, utilizamos que
 
-**Antes de simplificar una expresión, ¿en qué dirección necesito acotarla?**
+$$
+\lfloor x\rfloor\geq x-1.
+$$
 
-[Leer las dos demostraciones completas](ejemplos/probabilidad.md) · [Ver otros dos ejemplos de optimización](ejemplos/optimizacion.md)
+[…]
+
+De esta manera, utilizando ambas cotas del enunciado, para $n$ suficientemente grande se obtiene
+
+$$
+\begin{aligned}
+0\leq\log n-\mathbb E[X_n]
+&\leq
+\underbrace{\log n-
+\sum_{\substack{p\leq n\\p\text{ primo}}}
+\frac{\log p}{p}}_{\leq C_1}
++
+\underbrace{\frac1n
+\sum_{\substack{p\leq n\\p\text{ primo}}}
+\log p}_{\leq C_2}\\
+&\leq C_1+C_2.
+\end{aligned}
+$$
+
+[Ambas demostraciones completas](ejemplos/probabilidad.md)
+
+## 2. Programación Lineal
+
+Muestre que si un problema lineal en forma estándar tiene una única solución óptima, entonces el dual tiene una solución óptima no degenerada.
+
+$$
+(P)\quad\min\{c^\top x:Ax=b,\ x\ge 0\},
+\qquad
+(D)\quad\max\{b^\top y:A^\top y\le c\}.
+$$
+
+### Codex por defecto · Extracto
+
+Sea $x^*$ la única solución óptima de $(P)$ y definamos
+
+$$
+J=\{j:x_j^*>0\}.
+$$
+
+**1. Las columnas de $A_J$ son linealmente independientes.**
+
+[…]
+
+Por el **teorema de holgura complementaria estricta** de Goldman-Tucker, existe una solución óptima dual $y^*$ tal que
+
+$$
+\begin{cases}
+a_j^Ty^*=c_j,&j\in J,\\
+a_j^Ty^*<c_j,&j\notin J,
+\end{cases}
+$$
+
+donde $a_j$ es la columna $j$-ésima de $A$.
+
+Por consiguiente, las únicas restricciones activas del dual en $y^*$ son aquellas cuyos vectores normales son las columnas de $A_J$.
+
+Como demostramos que estos vectores son linealmente independientes, $y^*$ es una solución óptima dual no degenerada. $\square$
+
+### Codex con Daniel-HermosIA · Extracto
+
+Sea $x^*$ la única solución óptima de $(P)$. Queremos demostrar que existe una solución óptima de $(D)$ cuyas restricciones activas sean linealmente independientes.
+
+La idea es utilizar **holgura complementaria estricta**, pues permite relacionar las restricciones activas del dual con las componentes estrictamente positivas de la solución primal.
+
+Por el teorema de holgura complementaria estricta, existe un par de soluciones óptimas $(x^*,y^*)$, donde aprovechamos la unicidad del óptimo primal, tal que
+
+$$
+x_j^*>0
+\quad\Longleftrightarrow\quad
+A_j^\top y^*=c_j,
+\qquad j=1,\ldots,n,
+$$
+
+donde $A_j$ corresponde a la columna $j$-ésima de $A$.
+
+[…]
+
+**Observación.** Se utiliza la definición de no degeneración como independencia lineal de las normales de las restricciones activas. Si se exige adicionalmente que la solución dual sea básica, el enunciado no es cierto en general.
+
+**¿Qué deberíamos haber aprendido de este ejercicio?**
+
+- Cuando se quiere relacionar la degeneración de un problema con las variables positivas de su dual, conviene utilizar holgura complementaria estricta, pues entrega una equivalencia.
+- Cuando se dispone de unicidad del óptimo, una estrategia natural es buscar una dirección $d\neq 0$ que conserve tanto la factibilidad como el valor objetivo. La existencia de dicha dirección permite llegar a una contradicción.
+
+[Ambas demostraciones completas](ejemplos/programacion-lineal.md)
+
+## Daniel-HermosIA
+
+Skill de Codex para explicaciones matemáticas en español. [Ver los ejemplos de optimización](ejemplos/optimizacion.md).
 
 ## Instalación
 
