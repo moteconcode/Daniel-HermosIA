@@ -198,8 +198,9 @@ Codex puede seleccionar la skill automáticamente. Para pedirla de forma explíc
 - Justifica para qué se introduce cada definición y explicita los supuestos donde se usan.
 - En una demostración, desarrolla las implicaciones necesarias. En una duda puntual, explica solo la transición consultada.
 - En optimización, presenta el modelo completo antes del desglose. Deriva cada término del objetivo y explica cada familia de restricciones, incluso en modelos breves.
+- Cuando el ejercicio deja una estrategia reutilizable, termina con **¿Qué deberíamos haber aprendido de este ejercicio?** y explica cómo reconocer cuándo volver a usarla.
 - Usa llaves bajo los términos cuando ayuden a distinguir su significado.
 
 Consulta las [instrucciones](skills/daniel-hermosia/SKILL.md), los [ejemplos de matemáticas](skills/daniel-hermosia/references/ejemplos.md) y los [modelos de instalaciones](skills/daniel-hermosia/references/modelos.md).
 
-La versión 1.1.0 se inspira en pautas de Probabilidades y Análisis de Datos de la Universidad de Chile. Los ejemplos son de elaboración propia. La skill funciona sin los archivos docentes originales.
+La versión 1.2.0 se inspira en pautas de Probabilidades y Análisis de Datos de la Universidad de Chile. Los ejemplos son de elaboración propia. La skill funciona sin los archivos docentes originales.

@@ -84,3 +84,7 @@ Luego,
 +\cdots+\left(\frac1n-\frac1{n+1}\right)
 =\frac{n}{n+1}.
 \]
+
+**¿Qué deberíamos haber aprendido de este ejercicio?**
+
+Cuando dos sumandos consecutivos comparten un factor en el denominador, conviene probar una descomposición en fracciones simples. Para reconocer una suma telescópica, verifica que el término que se resta en una posición reaparezca con signo positivo en la siguiente.
