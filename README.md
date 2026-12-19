@@ -18,7 +18,13 @@ $$
 
 Demuestre que $X_n/Y_n\Rightarrow 1$.
 
-### Codex por defecto · Extracto
+### Codex por defecto
+
+**Demostración.** Como $e^{X_n}\le n$ y $X_n\le Y_n\le \log n$, tenemos que
+
+$$
+X_n\le Y_n\le \log n.
+$$
 
 Por otro lado, utilizando que $\lfloor x\rfloor\ge x-1$, obtenemos
 
@@ -37,7 +43,101 @@ $$
 
 donde la última desigualdad se sigue de las hipótesis, para $n$ suficientemente grande.
 
-### Codex con Daniel-HermosIA · Extracto
+Por lo tanto,
+
+$$
+0\le \mathbb E[\log n-X_n]\le C_1+C_2.
+$$
+
+**Aplicando la desigualdad de Markov**, dado que $\log n-X_n\ge0$, para todo $\varepsilon>0$,
+
+$$
+\begin{aligned}
+\mathbb P\left(\left|\frac{X_n}{\log n}-1\right|
+>\varepsilon\right)
+&=\mathbb P(\log n-X_n>\varepsilon\log n)\\
+&\le \frac{\mathbb E[\log n-X_n]}{\varepsilon\log n}\\
+&\le \frac{C_1+C_2}{\varepsilon\log n}
+\xrightarrow[n\to\infty]{}0.
+\end{aligned}
+$$
+
+En consecuencia,
+
+$$
+\frac{X_n}{\log n}\xrightarrow{\mathbb P}1.
+$$
+
+Además, como
+
+$$
+\frac{X_n}{\log n}\le
+\frac{Y_n}{\log n}\le1,
+$$
+
+por el teorema del sándwich para convergencia en probabilidad,
+
+$$
+\frac{Y_n}{\log n}\xrightarrow{\mathbb P}1.
+$$
+
+Finalmente, **por el teorema de Slutsky**,
+
+$$
+\frac{X_n}{Y_n}
+=\frac{X_n/\log n}{Y_n/\log n}
+\xrightarrow{\mathbb P}\frac11=1.
+$$
+
+Como la convergencia en probabilidad implica convergencia en distribución, concluimos que
+
+$$
+\boxed{\frac{X_n}{Y_n}\xrightarrow{d}1.}
+\qquad\blacksquare
+$$
+
+**Observación.** Si $Y_n=0$ con probabilidad positiva, se puede definir el cociente arbitrariamente en dicho evento, pues $\mathbb P(Y_n=0)\to0$.
+
+### Codex con Daniel-HermosIA
+
+**Solución**
+
+Como $X_n\leq Y_n$ y $\exp(Y_n)\leq n$, aplicando logaritmo se tiene que
+
+$$
+X_n\leq Y_n\leq \log n.
+$$
+
+Luego, si logramos demostrar que $X_n$ se aproxima a $\log n$ en términos relativos, necesariamente $Y_n$ también lo hará, pues se encuentra entre ambas cantidades.
+
+Por ello, nos interesa demostrar que
+
+$$
+\frac{X_n}{\log n}\xrightarrow{\mathbb P}1.
+$$
+
+Observemos que, para $n>1$,
+
+$$
+\left|\frac{X_n}{\log n}-1\right|
+=\frac{\log n-X_n}{\log n}.
+$$
+
+Como $\log n-X_n$ es una variable aleatoria no negativa y conocemos la esperanza de $X_n$, podemos utilizar la desigualdad de Markov. En efecto, para todo $\varepsilon>0$,
+
+$$
+\begin{aligned}
+\mathbb P\left(
+\left|\frac{X_n}{\log n}-1\right|>\varepsilon
+\right)
+&=\mathbb P\left(
+\log n-X_n>\varepsilon\log n
+\right)\\
+&\leq
+\frac{\mathbb E[\log n-X_n]}{\varepsilon\log n}\\
+&=\frac{\log n-\mathbb E[X_n]}{\varepsilon\log n}.
+\end{aligned}
+$$
 
 Por lo tanto, basta demostrar que $\log n-\mathbb E[X_n]$ permanece acotado.
 
@@ -47,7 +147,20 @@ $$
 \lfloor x\rfloor\geq x-1.
 $$
 
-[…]
+Así,
+
+$$
+\begin{aligned}
+\mathbb E[X_n]
+&=\sum_{\substack{p\leq n\\p\text{ primo}}}
+\frac1n\left\lfloor\frac np\right\rfloor\log p\\
+&\geq\sum_{\substack{p\leq n\\p\text{ primo}}}
+\frac1n\left(\frac np-1\right)\log p\\
+&=\sum_{\substack{p\leq n\\p\text{ primo}}}
+\frac{\log p}{p}
+-\frac1n\sum_{\substack{p\leq n\\p\text{ primo}}}\log p.
+\end{aligned}
+$$
 
 De esta manera, utilizando ambas cotas del enunciado, para $n$ suficientemente grande se obtiene
 
@@ -66,19 +179,81 @@ $$
 \end{aligned}
 $$
 
-[Ambas demostraciones completas](ejemplos/probabilidad.md)
+Reemplazando en la desigualdad de Markov,
+
+$$
+\mathbb P\left(
+\left|\frac{X_n}{\log n}-1\right|>\varepsilon
+\right)
+\leq\frac{C_1+C_2}{\varepsilon\log n}
+\xrightarrow[n\to\infty]{}0.
+$$
+
+Por lo tanto,
+
+$$
+\frac{X_n}{\log n}\xrightarrow{\mathbb P}1.
+$$
+
+Ahora bien, como
+
+$$
+\frac{X_n}{\log n}
+\leq\frac{Y_n}{\log n}\leq 1,
+$$
+
+se tiene que
+
+$$
+0\leq
+\left|\frac{Y_n}{\log n}-1\right|
+\leq
+\left|\frac{X_n}{\log n}-1\right|.
+$$
+
+Luego, por el teorema del sándwich,
+
+$$
+\frac{Y_n}{\log n}\xrightarrow{\mathbb P}1.
+$$
+
+Finalmente, como ambas sucesiones convergen en probabilidad a $1$ y el límite del denominador es distinto de cero, por el teorema de Slutsky,
+
+$$
+\frac{X_n}{Y_n}
+=\frac{\dfrac{X_n}{\log n}}
+{\dfrac{Y_n}{\log n}}
+\xrightarrow{\mathbb P}\frac11=1.
+$$
+
+Como la convergencia en probabilidad implica convergencia en distribución, concluimos que
+
+$$
+\boxed{\frac{X_n}{Y_n}\Rightarrow 1.}
+$$
+
+**Observación.** El enunciado no garantiza que $Y_n\neq 0$ casi seguramente. Podemos definir el cociente arbitrariamente cuando $Y_n=0$, pues la convergencia de $Y_n/\log n$ a $1$ implica que $\mathbb P(Y_n=0)\to 0$.
+
+### ¿Qué deberíamos haber aprendido de este ejercicio?
+
+- Si conocemos una cota superior y la esperanza de una variable aleatoria, conviene estudiar cuánto le falta para alcanzar dicha cota. Esta diferencia es no negativa, lo que permite utilizar la desigualdad de Markov.
+- Si queremos demostrar que un cociente converge a $1$, una estrategia es encontrar una normalización común bajo la cual el numerador y el denominador converjan en probabilidad a una misma constante distinta de cero.
 
 ## 2. Programación Lineal
 
 Muestre que si un problema lineal en forma estándar tiene una única solución óptima, entonces el dual tiene una solución óptima no degenerada.
 
+### Codex por defecto
+
+Consideremos el problema primal en forma estándar y su dual:
+
 $$
-(P)\quad\min\{c^\top x:Ax=b,\ x\ge 0\},
-\qquad
-(D)\quad\max\{b^\top y:A^\top y\le c\}.
+(P)\quad \min\{c^Tx:Ax=b,\ x\geq 0\},
 $$
 
-### Codex por defecto · Extracto
+$$
+(D)\quad \max\{b^Ty:A^Ty\leq c\}.
+$$
 
 Sea $x^*$ la única solución óptima de $(P)$ y definamos
 
@@ -88,7 +263,30 @@ $$
 
 **1. Las columnas de $A_J$ son linealmente independientes.**
 
-[…]
+Supongamos lo contrario. Entonces existe $d\neq 0$ tal que
+
+$$
+Ad=0,\qquad d_j=0\quad\forall j\notin J.
+$$
+
+Como $x_j^*>0$ para todo $j\in J$, existe $\varepsilon>0$ suficientemente pequeño tal que
+
+$$
+x^*+\varepsilon d,\quad x^*-\varepsilon d
+$$
+
+son ambas factibles. Por optimalidad de $x^*$,
+
+$$
+\varepsilon c^Td\geq 0,\qquad
+-\varepsilon c^Td\geq 0.
+$$
+
+Por tanto, $c^Td=0$, lo que implica que ambas soluciones son óptimas, contradiciendo la unicidad de $x^*$.
+
+Así, las columnas de $A_J$ son linealmente independientes.
+
+**2. Existe una solución óptima dual no degenerada.**
 
 Por el **teorema de holgura complementaria estricta** de Goldman-Tucker, existe una solución óptima dual $y^*$ tal que
 
@@ -105,7 +303,20 @@ Por consiguiente, las únicas restricciones activas del dual en $y^*$ son aquell
 
 Como demostramos que estos vectores son linealmente independientes, $y^*$ es una solución óptima dual no degenerada. $\square$
 
-### Codex con Daniel-HermosIA · Extracto
+### Codex con Daniel-HermosIA
+
+Consideremos el problema primal en forma estándar y su dual,
+
+$$
+\begin{aligned}
+(P)\quad \min\ &c^\top x
+&\qquad (D)\quad \max\ &b^\top y\\
+\text{s.a.}\quad &Ax=b
+&\text{s.a.}\quad &A^\top y\leq c\\
+&x\geq 0
+&&y\in\mathbb R^m.
+\end{aligned}
+$$
 
 Sea $x^*$ la única solución óptima de $(P)$. Queremos demostrar que existe una solución óptima de $(D)$ cuyas restricciones activas sean linealmente independientes.
 
@@ -122,7 +333,57 @@ $$
 
 donde $A_j$ corresponde a la columna $j$-ésima de $A$.
 
-[…]
+Definamos el conjunto de restricciones activas en $y^*$ como
+
+$$
+I=\{j:A_j^\top y^*=c_j\}
+=\{j:x_j^*>0\}.
+$$
+
+Supongamos, por contradicción, que $y^*$ es degenerada. Entonces las columnas de $A_I$ son linealmente dependientes, por lo que existe un vector $d\neq 0$ tal que
+
+$$
+A_Id_I=0,\qquad d_j=0\quad\forall j\notin I.
+$$
+
+En particular, $Ad=0$.
+
+Como $d$ solo modifica componentes estrictamente positivas de $x^*$, podemos escoger $\varepsilon>0$ suficientemente pequeño de modo que
+
+$$
+\hat x=x^*+\varepsilon d\geq 0.
+$$
+
+Además,
+
+$$
+A\hat x=Ax^*+\varepsilon Ad=b.
+$$
+
+Por lo tanto, $\hat x$ es factible para $(P)$.
+
+Por otro lado, como todas las restricciones duales indexadas por $I$ están activas, se tiene $c_I=A_I^\top y^*$. Luego,
+
+$$
+\begin{aligned}
+c^\top d
+&=c_I^\top d_I\\
+&=(y^*)^\top A_Id_I\\
+&=0.
+\end{aligned}
+$$
+
+Así,
+
+$$
+c^\top\hat x
+=c^\top x^*+\varepsilon c^\top d
+=c^\top x^*.
+$$
+
+Hemos encontrado una solución óptima $\hat x\neq x^*$, lo que contradice la unicidad del óptimo primal.
+
+Por lo tanto, las restricciones activas en $y^*$ son linealmente independientes y, en consecuencia, **el dual tiene una solución óptima no degenerada.** $\blacksquare$
 
 **Observación.** Se utiliza la definición de no degeneración como independencia lineal de las normales de las restricciones activas. Si se exige adicionalmente que la solución dual sea básica, el enunciado no es cierto en general.
 
@@ -130,8 +391,6 @@ donde $A_j$ corresponde a la columna $j$-ésima de $A$.
 
 - Cuando se quiere relacionar la degeneración de un problema con las variables positivas de su dual, conviene utilizar holgura complementaria estricta, pues entrega una equivalencia.
 - Cuando se dispone de unicidad del óptimo, una estrategia natural es buscar una dirección $d\neq 0$ que conserve tanto la factibilidad como el valor objetivo. La existencia de dicha dirección permite llegar a una contradicción.
-
-[Ambas demostraciones completas](ejemplos/programacion-lineal.md)
 
 ## Daniel-HermosIA
 
