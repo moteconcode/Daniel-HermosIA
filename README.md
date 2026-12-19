@@ -8,7 +8,7 @@ Skill de Codex para explicar matemáticas en español con el estilo de una pauta
 
 Probé la misma pregunta en dos sesiones de Codex. Es una adaptación de la pregunta 2.3 b) del Auxiliar 10 de Gestión de Operaciones (IN4273).
 
-> Cada pedido $i$ se asigna a una sola fábrica $k$. En cada fábrica los pedidos se procesan de uno en uno. La variable binaria $w_{ijk}$ vale 1 si el pedido $i$ se procesa antes que $j$ en la fábrica k, y 0 en otro caso. Hay cinco pedidos urgentes en $I_0$. ¿Qué restricción agregarías para que cada pedido urgente esté entre los cinco primeros de su fábrica?
+> Cada pedido $i$ se asigna a una sola fábrica $k$. En cada fábrica los pedidos se procesan de uno en uno. La variable binaria $w_{ijk}$ vale 1 si el pedido $i$ se procesa antes que $j$ en la fábrica $k$, y 0 en otro caso. Hay cinco pedidos urgentes en $I_0$. ¿Qué restricción agregarías para que cada pedido urgente esté entre los cinco primeros de su fábrica?
 
 ### Codex por defecto
 
@@ -38,7 +38,7 @@ Las dos respuestas llegan a la misma restricción. La primera explica el límite
 
 La segunda respuesta también explica por qué podemos imponer la condición en todas las fábricas aunque cada pedido se procese en una sola.
 
-*Prueba realizada con Codex CLI 0.177.3, modelo \`gpt-6.3-astra\` y razonamiento medio. En la primera sesión se desactivó la skill. En la segunda se antepuso \`$daniel-hermosia\` a la misma pregunta. Se reproducen ambas respuestas completas con los delimitadores matemáticos adaptados a GitHub. Es una prueba puntual y las respuestas pueden variar.*
+*Prueba realizada con Codex CLI 0.177.3, modelo `gpt-6.3-astra` y razonamiento medio. En la primera sesión se desactivó la skill. En la segunda se antepuso `$daniel-hermosia` a la misma pregunta. Se reproducen ambas respuestas completas con los delimitadores matemáticos adaptados a GitHub. Es una prueba puntual y las respuestas pueden variar.*
 
 ## Instalación
 
