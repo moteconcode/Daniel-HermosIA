@@ -306,6 +306,8 @@ Por consiguiente, las únicas restricciones activas del dual en $y^{\ast}$ son a
 
 Como demostramos que estos vectores son linealmente independientes, $y^{\ast}$ es una solución óptima dual no degenerada. $\square$
 
+---
+
 ### Codex con Daniel-HermosIA
 
 Consideremos el problema primal en forma estándar y su dual,
