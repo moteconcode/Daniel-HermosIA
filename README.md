@@ -1,6 +1,6 @@
 # INSPIRADO EN EL MEJOR AUXILIAR DE LA UNIVERSIDAD DE CHILE 🚀
 
-Usando como referencia las pautas de Daniel Hermozilean, calibré esta skill para aprender en vez de pautear.
+usando de referencias las pautas de daniel hermozilean skill calibrada para aprender en vez de pautear
 
 ## 1. Estocásticos
 
