@@ -47,8 +47,7 @@ $$
 
 $$
 \begin{aligned}
-\mathbb P\left(\left|\frac{X_n}{\log n}-1\right|
->\varepsilon\right)
+\mathbb P\left(\left|\frac{X_n}{\log n}-1\right| > \varepsilon\right)
 &=\mathbb P(\log n-X_n>\varepsilon\log n)\\
 &\le \frac{\mathbb E[\log n-X_n]}{\varepsilon\log n}\\
 &\le \frac{C_1+C_2}{\varepsilon\log n}
