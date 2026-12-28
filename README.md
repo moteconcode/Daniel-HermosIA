@@ -1,5 +1,7 @@
 # INSPIRADO EN EL MEJOR AUXILIAR DE LA UNIVERSIDAD DE CHILE 🚀
 
+Usando como referencia las pautas de Daniel Hermozilean, calibré esta skill para aprender en vez de pautear.
+
 ## 1. Estocásticos
 
 Sean $X_n \le Y_n \le \log n$ y
