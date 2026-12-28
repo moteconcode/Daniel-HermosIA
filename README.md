@@ -99,6 +99,8 @@ Como la convergencia en probabilidad implica convergencia en distribución, conc
 
 **Observación.** Si $Y_n=0$ con probabilidad positiva, se puede definir el cociente arbitrariamente en dicho evento, pues $\mathbb P(Y_n=0)\to0$.
 
+---
+
 ### Codex con Daniel-HermosIA
 
 **Solución**
