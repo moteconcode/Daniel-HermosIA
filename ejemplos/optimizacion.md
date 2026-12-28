@@ -47,8 +47,7 @@ Ambas respuestas llegan a la misma función objetivo y usan el mismo ejemplo num
 
 La diferencia también se ve en las tablas. Codex por defecto ordena los tiempos según la secuencia de entrega. Con la skill, cada pedido conserva su columna. Así se ve que, al adelantar el pedido corto, su cliente gana 5 horas y el otro pierde 2. El ahorro conjunto es de 3 horas.
 
-<details>
-<summary>Leer las dos respuestas completas</summary>
+## Leer las dos respuestas completas
 
 ### Codex por defecto
 
@@ -123,10 +122,8 @@ Por ejemplo, sean $p_1=2$ y $p_2=5$.
 
 En ambos casos, la fábrica demora 7 unidades de tiempo en procesar todos los pedidos. Sin embargo, la suma de los tiempos de término cambia, pues el orden determina cuánto debe esperar cada pedido.
 
-</details>
 
-<details>
-<summary>Segundo ejemplo · ¿Por qué el límite es 4 si se piden los primeros 5 puestos?</summary>
+## Segundo ejemplo · ¿Por qué el límite es 4 si se piden los primeros 5 puestos?
 
 **Si un pedido tiene que estar entre los cinco primeros, ¿por qué aparece un 4 en la restricción?**
 
@@ -162,6 +159,5 @@ Las dos respuestas llegan a la misma restricción. La primera explica el límite
 
 La segunda respuesta también explica por qué podemos imponer la condición en todas las fábricas aunque cada pedido se procese en una sola.
 
-</details>
 
 *En cada ejemplo se usaron dos sesiones independientes de Codex CLI 0.177.3 con el modelo `gpt-6.3-astra` y razonamiento medio. En la primera se desactivó la skill. En la segunda se antepuso `$daniel-hermosia` a la misma pregunta. Las respuestas completas solo cambian los delimitadores matemáticos para GitHub. Los resultados pueden variar.*
