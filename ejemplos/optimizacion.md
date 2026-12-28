@@ -12,21 +12,21 @@ Adapté la pregunta 2.2 del Auxiliar 10 de Gestión de Operaciones (IN4273) y se
 
 El tiempo de término del pedido $i$ es su propio tiempo de procesamiento más el de todos los pedidos que lo preceden:
 
-$$
+```math
 C_i=p_i+\sum_{j\neq i}p_jw_{ji}
-$$
+```
 
 Por lo tanto, la **función objetivo** es:
 
-$$
+```math
 \boxed{\min \sum_{i=1}^{n}\left(p_i+\sum_{j\neq i}p_jw_{ji}\right)}
-$$
+```
 
 ### Codex con Daniel-HermosIA · Extracto
 
 La función objetivo es
 
-$$
+```math
 \boxed{
 \min \sum_{j=1}^{n}
 \left(
@@ -35,7 +35,7 @@ $$
 \underbrace{p_j}_{\text{Tiempo de procesamiento}}
 \right)
 }
-$$
+```
 
 Para determinar el tiempo de término del pedido $j$, debemos considerar cuánto espera antes de comenzar su procesamiento y cuánto demora en procesarse.
 
@@ -54,21 +54,21 @@ La diferencia también se ve en las tablas. Codex por defecto ordena los tiempos
 
 El tiempo de término del pedido $i$ es su propio tiempo de procesamiento más el de todos los pedidos que lo preceden:
 
-$$
+```math
 C_i=p_i+\sum_{j\neq i}p_jw_{ji}
-$$
+```
 
 Por lo tanto, la **función objetivo** es:
 
-$$
+```math
 \boxed{\min \sum_{i=1}^{n}\left(p_i+\sum_{j\neq i}p_jw_{ji}\right)}
-$$
+```
 
 Como $\sum_i p_i$ es constante, equivalentemente podemos escribir:
 
-$$
+```math
 \boxed{\min \sum_{i=1}^{n}\sum_{j\neq i}p_jw_{ji}}
-$$
+```
 
 **¿Por qué no basta con minimizar $\sum_i p_i$?**
 
@@ -87,7 +87,7 @@ En ambos casos, $\sum_i p_i=7$, pero la suma de los tiempos de término cambia s
 
 La función objetivo es
 
-$$
+```math
 \boxed{
 \min \sum_{j=1}^{n}
 \left(
@@ -96,7 +96,7 @@ $$
 \underbrace{p_j}_{\text{Tiempo de procesamiento}}
 \right)
 }
-$$
+```
 
 Para determinar el tiempo de término del pedido $j$, debemos considerar cuánto espera antes de comenzar su procesamiento y cuánto demora en procesarse.
 
@@ -104,9 +104,9 @@ Como $w_{ij}=1$ si el pedido $i$ se procesa antes que $j$, el producto $p_iw_{ij
 
 Luego, el tiempo de término del pedido $j$ es
 
-$$
+```math
 C_j=\sum_{i\neq j}p_iw_{ij}+p_j.
-$$
+```
 
 Sumando sobre todos los pedidos se obtiene la función objetivo.
 
@@ -136,10 +136,10 @@ Probé la misma pregunta en dos sesiones de Codex. Es una adaptación de la preg
 
 ### Codex por defecto
 
-$$
+```math
 \boxed{\sum_{j\in I\setminus\{i\}} w_{jik}\leq 4
 \qquad \forall i\in I_0,\ \forall k\in K}
-$$
+```
 
 Cada pedido urgente puede tener **como máximo cuatro pedidos antes que él** en su fábrica, garantizando que ocupe una de las cinco primeras posiciones.
 
@@ -147,10 +147,10 @@ Cada pedido urgente puede tener **como máximo cuatro pedidos antes que él** en
 
 Para que un pedido urgente esté entre los cinco primeros de su fábrica, a lo más cuatro pedidos pueden procesarse antes que él. Por lo tanto, agregamos la restricción
 
-$$
+```math
 \boxed{\sum_{j\in I\setminus\{i\}} w_{jik}\leq 4
 \qquad \forall i\in I_0,\;\forall k\in K.}
-$$
+```
 
 Como $w_{jik}=1$ si el pedido $j$ se procesa antes que $i$ en la fábrica $k$, la suma cuenta cuántos pedidos preceden a $i$ en dicha fábrica.
 
