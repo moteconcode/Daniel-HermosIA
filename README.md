@@ -290,10 +290,10 @@ Así, las columnas de $A_J$ son linealmente independientes.
 Por el **teorema de holgura complementaria estricta** de Goldman-Tucker, existe una solución óptima dual $y^{\ast}$ tal que
 
 ```math
-\begin{cases}
-a_j^Ty^{\ast}=c_j,&j\in J,\\
-a_j^Ty^{\ast}<c_j,&j\notin J,
-\end{cases}
+\begin{aligned}
+j\in J &\implies a_j^T y^{\ast}=c_j,\\
+j\notin J &\implies a_j^T y^{\ast}\lt c_j.
+\end{aligned}
 ```
 
 donde $a_j$ es la columna $j$-ésima de $A$.
